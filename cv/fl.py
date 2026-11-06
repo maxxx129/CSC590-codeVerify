@@ -48,6 +48,7 @@ def executable_lines(code):
 
 
 def spectrum(test_results, candidate_lines):
+    test_results = [t for t in test_results if not t.get("skipped")]
     failing = [set(t["lines"]) for t in test_results if not t["passed"]]
     passing = [set(t["lines"]) for t in test_results if t["passed"]]
     counts = {}

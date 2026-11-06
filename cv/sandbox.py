@@ -64,7 +64,7 @@ def expected_outputs(problem, inputs):
     return values
 
 
-def run_tests(problem, code, max_plus=200, per_test_timeout=2):
+def run_tests(problem, code, max_plus=200, per_test_timeout=2, stop_on_fail=False):
     """Execute `code` on the problem's tests.
 
     Returns a dict with overall pass/fail and, for every test, whether it
@@ -75,7 +75,8 @@ def run_tests(problem, code, max_plus=200, per_test_timeout=2):
     expected = expected_outputs(problem, inputs)
     job = {"code": code, "entry_point": problem["entry_point"], "inputs": inputs,
            "expected": expected, "atol": problem.get("atol", 0),
-           "per_test_timeout": per_test_timeout, "mode": "test"}
+           "per_test_timeout": per_test_timeout, "mode": "test",
+           "stop_on_fail": stop_on_fail}
     wall = 30 + per_test_timeout * len(inputs) // 4
     results = _run_worker(job, wall_timeout=wall)
     if results is None:

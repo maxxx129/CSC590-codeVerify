@@ -11,8 +11,12 @@ import math
 import pickle
 import signal
 import sys
+import warnings
 
 FILENAME = "<solution>"
+MAX_TIMEOUTS = 3
+
+warnings.filterwarnings("ignore")
 
 
 class Timeout(Exception):
@@ -39,6 +43,23 @@ def is_equal(a, b, atol):
     return type(a) == type(b) and a == b
 
 
+def canon(v):
+    """Comparable string form of an output, used for cross model voting.
+    Floats are rounded so tiny numeric differences do not split the vote."""
+    def norm(x):
+        if isinstance(x, float):
+            return round(x, 6) if math.isfinite(x) else repr(x)
+        if isinstance(x, (list, tuple)):
+            return type(x)(norm(y) for y in x)
+        if isinstance(x, dict):
+            return {k: norm(w) for k, w in x.items()}
+        return x
+    try:
+        return repr(norm(v))[:300]
+    except BaseException:  # noqa: BLE001
+        return "<unrepresentable>"
+
+
 def main():
     job = pickle.load(open(sys.argv[1], "rb"))
     out_path = sys.argv[2]
@@ -60,9 +81,15 @@ def main():
         fn, load_error = None, f"{type(e).__name__}: {e}"
 
     results = []
+    n_timeouts = 0
     for i, args in enumerate(job["inputs"]):
+        if mode == "test" and n_timeouts >= MAX_TIMEOUTS:
+            # program is probably stuck in a loop; skip the rest instead of
+            # spending per_test_timeout on every remaining input
+            results.append({"passed": False, "error": "skipped", "skipped": True, "out": "ERR:timeout", "lines": []})
+            continue
         if fn is None:
-            results.append({"passed": False, "error": "load: " + load_error, "lines": []})
+            results.append({"passed": False, "error": "load: " + load_error, "out": "ERR:load", "lines": []})
             continue
         lines = set()
 
@@ -80,6 +107,7 @@ def main():
             value = fn(*copy.deepcopy(args))
         except Timeout:
             err = "timeout"
+            n_timeouts += 1
         except BaseException as e:  # noqa: BLE001
             err = f"{type(e).__name__}: {str(e)[:200]}"
         finally:
@@ -93,10 +121,14 @@ def main():
             passed = is_equal(value, job["expected"][i], atol)
         else:
             passed = False
+        if not passed and job.get("stop_on_fail"):
+            results.append({"passed": False, "error": err, "lines": []})
+            break
         results.append({
             "passed": passed,
             "error": err if err else (None if passed else "wrong output"),
             "got": None if passed else repr(value)[:200],
+            "out": canon(value) if err is None else "ERR:" + err.split(":")[0],
             "lines": sorted(lines),
         })
 

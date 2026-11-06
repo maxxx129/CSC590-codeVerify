@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
 .env
+# caches and large downloads, recreated by the scripts
 data/expected/
-data/generations/
-data/evaluated/
+data/samples_raw/

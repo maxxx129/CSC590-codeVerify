@@ -26,3 +26,31 @@ Next steps:
 * Generate solutions with 3 to 4 models and collect failing programs
 * Label true bug lines in the failing programs
 * Add static analysis and cross model disagreement signals
+
+## Week of November 2, 2026
+
+Work completed:
+
+* Imported 5,752 unique LLM generated programs from 7 models, using the programs
+  released with the EvalPlus paper, and tested all of them (4,639 failing)
+* Built automatic bug line labeling: the smallest test verified fix taken from
+  passing programs for the same problem; 3,233 bugs localized to 1 to 5 lines
+* Added static analysis (Pylint, mypy, Bandit), the oracle free pseudo oracle,
+  cross sample line consensus, and syntax features
+* Trained the LightGBM line ranker with problem grouped cross validation, plus
+  baselines, ablations, and two leakage checks
+* Built the demo web interface and the direct LLM localization baseline script
+
+Results:
+
+On single line bugs in programs with 5+ executable lines, the oracle free ranker
+puts the bug line first 52 to 59% of the time depending on the pool setting,
+compared with 41.1% for Ochiai with full tests and 13.7% for random order. Cross
+sample consensus is the strongest signal; static analysis adds little. Details
+in README.md.
+
+Next steps:
+
+* Add bugs from current models (needs API keys)
+* Run the direct LLM localization baseline
+* Add the generation uncertainty signal and LLM explanations

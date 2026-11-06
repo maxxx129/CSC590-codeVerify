@@ -1,0 +1,511 @@
+{
+  "pool": "leave_fix_out",
+  "min_lines": 5,
+  "overall": {
+    "Random order": {
+      "programs": 1113,
+      "top1": 50.8,
+      "top3": 81.7,
+      "top5": 92.3,
+      "mean_rank": 2.34,
+      "exam": 33.1
+    },
+    "Ochiai (tests)": {
+      "programs": 1113,
+      "top1": 64.4,
+      "top3": 91.1,
+      "top5": 96.9,
+      "mean_rank": 1.68,
+      "exam": 25.2
+    },
+    "DStar (tests)": {
+      "programs": 1113,
+      "top1": 68.8,
+      "top3": 91.6,
+      "top5": 97.0,
+      "mean_rank": 1.61,
+      "exam": 24.3
+    },
+    "Ochiai (pseudo oracle)": {
+      "programs": 1113,
+      "top1": 61.5,
+      "top3": 87.7,
+      "top5": 96.0,
+      "mean_rank": 1.88,
+      "exam": 27.5
+    },
+    "Consensus only": {
+      "programs": 1113,
+      "top1": 78.3,
+      "top3": 87.8,
+      "top5": 95.0,
+      "mean_rank": 1.78,
+      "exam": 24.5
+    },
+    "CodeVerify (tests)": {
+      "programs": 1113,
+      "top1": 79.1,
+      "top3": 92.8,
+      "top5": 97.8,
+      "mean_rank": 1.51,
+      "exam": 22.4
+    },
+    "CodeVerify (oracle free)": {
+      "programs": 1113,
+      "top1": 80.3,
+      "top3": 92.9,
+      "top5": 97.6,
+      "mean_rank": 1.48,
+      "exam": 22.3
+    },
+    "oracle free, no pseudo": {
+      "programs": 1113,
+      "top1": 76.8,
+      "top3": 90.7,
+      "top5": 96.9,
+      "mean_rank": 1.59,
+      "exam": 23.6
+    },
+    "oracle free, no consensus": {
+      "programs": 1113,
+      "top1": 77.9,
+      "top3": 92.6,
+      "top5": 97.6,
+      "mean_rank": 1.53,
+      "exam": 22.6
+    },
+    "oracle free, no static": {
+      "programs": 1113,
+      "top1": 80.6,
+      "top3": 92.9,
+      "top5": 97.4,
+      "mean_rank": 1.47,
+      "exam": 22.3
+    },
+    "oracle free, no syntax": {
+      "programs": 1113,
+      "top1": 75.5,
+      "top3": 91.8,
+      "top5": 96.9,
+      "mean_rank": 1.62,
+      "exam": 23.6
+    },
+    "oracle free, static + syntax only": {
+      "programs": 1113,
+      "top1": 73.9,
+      "top3": 90.5,
+      "top5": 96.3,
+      "mean_rank": 1.67,
+      "exam": 24.5
+    },
+    "tests, no sbfl": {
+      "programs": 1113,
+      "top1": 76.8,
+      "top3": 90.7,
+      "top5": 96.9,
+      "mean_rank": 1.59,
+      "exam": 23.6
+    },
+    "tests, no consensus": {
+      "programs": 1113,
+      "top1": 76.2,
+      "top3": 92.5,
+      "top5": 97.5,
+      "mean_rank": 1.58,
+      "exam": 23.0
+    },
+    "tests, no static": {
+      "programs": 1113,
+      "top1": 78.7,
+      "top3": 93.1,
+      "top5": 97.9,
+      "mean_rank": 1.49,
+      "exam": 22.2
+    },
+    "tests, no syntax": {
+      "programs": 1113,
+      "top1": 75.7,
+      "top3": 91.2,
+      "top5": 96.8,
+      "mean_rank": 1.65,
+      "exam": 23.5
+    },
+    "tests, SBFL features only": {
+      "programs": 1113,
+      "top1": 62.2,
+      "top3": 90.8,
+      "top5": 97.4,
+      "mean_rank": 1.79,
+      "exam": 26.3
+    }
+  },
+  "single_line_bugs": {
+    "Random order": {
+      "programs": 248,
+      "top1": 13.7,
+      "top3": 44.4,
+      "top5": 71.8,
+      "mean_rank": 4.48,
+      "exam": 57.5
+    },
+    "Ochiai (tests)": {
+      "programs": 248,
+      "top1": 41.1,
+      "top3": 75.8,
+      "top5": 87.1,
+      "mean_rank": 2.53,
+      "exam": 35.3
+    },
+    "CodeVerify (tests)": {
+      "programs": 248,
+      "top1": 56.0,
+      "top3": 76.2,
+      "top5": 91.9,
+      "mean_rank": 2.48,
+      "exam": 32.4
+    },
+    "Ochiai (pseudo oracle)": {
+      "programs": 248,
+      "top1": 28.2,
+      "top3": 60.1,
+      "top5": 83.1,
+      "mean_rank": 3.37,
+      "exam": 44.7
+    },
+    "CodeVerify (oracle free)": {
+      "programs": 248,
+      "top1": 53.6,
+      "top3": 75.4,
+      "top5": 91.1,
+      "mean_rank": 2.42,
+      "exam": 33.5
+    }
+  },
+  "per_model": {
+    "Random order": {
+      "evalplus:chatgpt_temp_0.0": {
+        "programs": 19,
+        "top1": 52.6,
+        "top3": 78.9,
+        "top5": 84.2,
+        "mean_rank": 2.21,
+        "exam": 30.2
+      },
+      "evalplus:codegen-16b_temp_0.2": {
+        "programs": 245,
+        "top1": 52.2,
+        "top3": 80.0,
+        "top5": 93.1,
+        "mean_rank": 2.27,
+        "exam": 34.1
+      },
+      "evalplus:gpt-4_temp_0.0": {
+        "programs": 8,
+        "top1": 50.0,
+        "top3": 62.5,
+        "top5": 75.0,
+        "mean_rank": 3.25,
+        "exam": 43.5
+      },
+      "evalplus:incoder-6b_temp_0.2": {
+        "programs": 256,
+        "top1": 56.2,
+        "top3": 86.3,
+        "top5": 94.9,
+        "mean_rank": 2.09,
+        "exam": 30.9
+      },
+      "evalplus:santacoder_temp_0.2": {
+        "programs": 190,
+        "top1": 49.5,
+        "top3": 80.0,
+        "top5": 89.5,
+        "mean_rank": 2.63,
+        "exam": 34.7
+      },
+      "evalplus:starcoder_temp_0.2": {
+        "programs": 125,
+        "top1": 45.6,
+        "top3": 80.8,
+        "top5": 92.8,
+        "mean_rank": 2.27,
+        "exam": 33.8
+      },
+      "evalplus:vicuna-13b_temp_0.2": {
+        "programs": 270,
+        "top1": 47.4,
+        "top3": 81.1,
+        "top5": 91.9,
+        "mean_rank": 2.47,
+        "exam": 32.6
+      }
+    },
+    "Ochiai (tests)": {
+      "evalplus:chatgpt_temp_0.0": {
+        "programs": 19,
+        "top1": 84.2,
+        "top3": 94.7,
+        "top5": 94.7,
+        "mean_rank": 1.42,
+        "exam": 20.3
+      },
+      "evalplus:codegen-16b_temp_0.2": {
+        "programs": 245,
+        "top1": 64.1,
+        "top3": 89.4,
+        "top5": 96.3,
+        "mean_rank": 1.72,
+        "exam": 26.9
+      },
+      "evalplus:gpt-4_temp_0.0": {
+        "programs": 8,
+        "top1": 50.0,
+        "top3": 75.0,
+        "top5": 87.5,
+        "mean_rank": 2.38,
+        "exam": 30.8
+      },
+      "evalplus:incoder-6b_temp_0.2": {
+        "programs": 256,
+        "top1": 66.4,
+        "top3": 94.9,
+        "top5": 98.0,
+        "mean_rank": 1.55,
+        "exam": 24.6
+      },
+      "evalplus:santacoder_temp_0.2": {
+        "programs": 190,
+        "top1": 66.3,
+        "top3": 93.7,
+        "top5": 98.4,
+        "mean_rank": 1.57,
+        "exam": 23.7
+      },
+      "evalplus:starcoder_temp_0.2": {
+        "programs": 125,
+        "top1": 60.8,
+        "top3": 87.2,
+        "top5": 92.8,
+        "mean_rank": 1.85,
+        "exam": 27.1
+      },
+      "evalplus:vicuna-13b_temp_0.2": {
+        "programs": 270,
+        "top1": 62.2,
+        "top3": 89.3,
+        "top5": 97.4,
+        "mean_rank": 1.74,
+        "exam": 24.8
+      }
+    },
+    "CodeVerify (tests)": {
+      "evalplus:chatgpt_temp_0.0": {
+        "programs": 19,
+        "top1": 57.9,
+        "top3": 89.5,
+        "top5": 94.7,
+        "mean_rank": 1.79,
+        "exam": 26.6
+      },
+      "evalplus:codegen-16b_temp_0.2": {
+        "programs": 245,
+        "top1": 76.3,
+        "top3": 93.5,
+        "top5": 99.6,
+        "mean_rank": 1.45,
+        "exam": 22.9
+      },
+      "evalplus:gpt-4_temp_0.0": {
+        "programs": 8,
+        "top1": 62.5,
+        "top3": 87.5,
+        "top5": 100.0,
+        "mean_rank": 1.75,
+        "exam": 26.6
+      },
+      "evalplus:incoder-6b_temp_0.2": {
+        "programs": 256,
+        "top1": 82.4,
+        "top3": 92.6,
+        "top5": 96.9,
+        "mean_rank": 1.59,
+        "exam": 22.6
+      },
+      "evalplus:santacoder_temp_0.2": {
+        "programs": 190,
+        "top1": 76.3,
+        "top3": 95.3,
+        "top5": 99.5,
+        "mean_rank": 1.41,
+        "exam": 21.7
+      },
+      "evalplus:starcoder_temp_0.2": {
+        "programs": 125,
+        "top1": 77.6,
+        "top3": 88.8,
+        "top5": 92.8,
+        "mean_rank": 1.78,
+        "exam": 25.2
+      },
+      "evalplus:vicuna-13b_temp_0.2": {
+        "programs": 270,
+        "top1": 83.0,
+        "top3": 93.0,
+        "top5": 98.5,
+        "mean_rank": 1.41,
+        "exam": 20.4
+      }
+    },
+    "Ochiai (pseudo oracle)": {
+      "evalplus:chatgpt_temp_0.0": {
+        "programs": 19,
+        "top1": 63.2,
+        "top3": 94.7,
+        "top5": 94.7,
+        "mean_rank": 1.74,
+        "exam": 25.3
+      },
+      "evalplus:codegen-16b_temp_0.2": {
+        "programs": 245,
+        "top1": 59.6,
+        "top3": 83.3,
+        "top5": 95.5,
+        "mean_rank": 1.96,
+        "exam": 30.2
+      },
+      "evalplus:gpt-4_temp_0.0": {
+        "programs": 8,
+        "top1": 25.0,
+        "top3": 62.5,
+        "top5": 87.5,
+        "mean_rank": 2.88,
+        "exam": 41.0
+      },
+      "evalplus:incoder-6b_temp_0.2": {
+        "programs": 256,
+        "top1": 65.2,
+        "top3": 91.8,
+        "top5": 98.4,
+        "mean_rank": 1.64,
+        "exam": 26.3
+      },
+      "evalplus:santacoder_temp_0.2": {
+        "programs": 190,
+        "top1": 60.0,
+        "top3": 92.1,
+        "top5": 97.9,
+        "mean_rank": 1.73,
+        "exam": 26.3
+      },
+      "evalplus:starcoder_temp_0.2": {
+        "programs": 125,
+        "top1": 58.4,
+        "top3": 84.8,
+        "top5": 91.2,
+        "mean_rank": 2.01,
+        "exam": 29.2
+      },
+      "evalplus:vicuna-13b_temp_0.2": {
+        "programs": 270,
+        "top1": 63.0,
+        "top3": 86.3,
+        "top5": 95.2,
+        "mean_rank": 2.04,
+        "exam": 26.1
+      }
+    },
+    "CodeVerify (oracle free)": {
+      "evalplus:chatgpt_temp_0.0": {
+        "programs": 19,
+        "top1": 73.7,
+        "top3": 89.5,
+        "top5": 94.7,
+        "mean_rank": 1.58,
+        "exam": 23.0
+      },
+      "evalplus:codegen-16b_temp_0.2": {
+        "programs": 245,
+        "top1": 81.6,
+        "top3": 93.1,
+        "top5": 99.2,
+        "mean_rank": 1.38,
+        "exam": 22.0
+      },
+      "evalplus:gpt-4_temp_0.0": {
+        "programs": 8,
+        "top1": 62.5,
+        "top3": 75.0,
+        "top5": 100.0,
+        "mean_rank": 1.88,
+        "exam": 27.1
+      },
+      "evalplus:incoder-6b_temp_0.2": {
+        "programs": 256,
+        "top1": 82.0,
+        "top3": 93.4,
+        "top5": 97.3,
+        "mean_rank": 1.43,
+        "exam": 22.5
+      },
+      "evalplus:santacoder_temp_0.2": {
+        "programs": 190,
+        "top1": 80.5,
+        "top3": 93.7,
+        "top5": 98.9,
+        "mean_rank": 1.41,
+        "exam": 21.7
+      },
+      "evalplus:starcoder_temp_0.2": {
+        "programs": 125,
+        "top1": 72.0,
+        "top3": 88.8,
+        "top5": 92.8,
+        "mean_rank": 1.85,
+        "exam": 25.8
+      },
+      "evalplus:vicuna-13b_temp_0.2": {
+        "programs": 270,
+        "top1": 82.2,
+        "top3": 94.4,
+        "top5": 97.8,
+        "mean_rank": 1.47,
+        "exam": 20.9
+      }
+    }
+  },
+  "pseudo_oracle_detects_failure_pct": 89.0,
+  "importance_oracle_free": {
+    "cons_line_frac": 30.3,
+    "syn_len": 12.2,
+    "line_pos": 7.4,
+    "prog_n_exec": 6.1,
+    "pseudo_rank": 5.0,
+    "prog_pseudo_fail_frac": 4.7,
+    "pseudo_ochiai": 4.4,
+    "pseudo_tarantula": 4.3,
+    "syn_binop": 3.7,
+    "pseudo_dstar": 3.6,
+    "syn_call": 3.0,
+    "pseudo_ep_ratio": 2.9,
+    "pseudo_ef_ratio": 2.7,
+    "syn_depth": 2.4,
+    "syn_number": 1.5
+  },
+  "importance_tests": {
+    "cons_line_frac": 31.2,
+    "syn_len": 12.8,
+    "sbfl_rank": 7.8,
+    "sbfl_ochiai": 6.9,
+    "line_pos": 6.1,
+    "sbfl_dstar": 5.2,
+    "sbfl_tarantula": 4.7,
+    "prog_n_exec": 4.6,
+    "syn_call": 3.0,
+    "syn_depth": 2.9,
+    "sbfl_ep_ratio": 2.9,
+    "sbfl_ef_ratio": 2.7,
+    "syn_binop": 2.7,
+    "syn_number": 1.7,
+    "syn_kind_If": 0.9
+  }
+}
