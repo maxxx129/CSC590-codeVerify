@@ -1,0 +1,464 @@
+{
+  "model": "anthropic:claude-haiku-5-5",
+  "pool": "leave_fix_out",
+  "all": {
+    "Random order": {
+      "programs": 1091,
+      "top1": 50.0,
+      "top3": 80.8,
+      "top5": 91.9,
+      "mean_rank": 2.39,
+      "exam": 34.3
+    },
+    "Ochiai (tests)": {
+      "programs": 1091,
+      "top1": 62.1,
+      "top3": 91.1,
+      "top5": 96.9,
+      "mean_rank": 1.72,
+      "exam": 26.1
+    },
+    "CodeVerify oracle free": {
+      "programs": 1091,
+      "top1": 79.1,
+      "top3": 92.6,
+      "top5": 97.8,
+      "mean_rank": 1.52,
+      "exam": 22.7
+    },
+    "CodeVerify with tests": {
+      "programs": 1091,
+      "top1": 79.7,
+      "top3": 92.4,
+      "top5": 97.7,
+      "mean_rank": 1.5,
+      "exam": 22.5
+    },
+    "LLM with failing tests (claude-haiku-5-5)": {
+      "programs": 1091,
+      "top1": 87.6,
+      "top3": 95.4,
+      "top5": 98.0,
+      "mean_rank": 1.36,
+      "exam": 20.2
+    },
+    "LLM code only (claude-haiku-5-5)": {
+      "programs": 1091,
+      "top1": 86.5,
+      "top3": 96.1,
+      "top5": 98.0,
+      "mean_rank": 1.33,
+      "exam": 20.2
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5)": {
+      "programs": 1091,
+      "top1": 88.2,
+      "top3": 94.8,
+      "top5": 98.1,
+      "mean_rank": 1.37,
+      "exam": 20.5
+    },
+    "LLM code only, renamed code (claude-haiku-5-5)": {
+      "programs": 1091,
+      "top1": 86.8,
+      "top3": 95.3,
+      "top5": 97.9,
+      "mean_rank": 1.39,
+      "exam": 20.4
+    },
+    "CodeVerify oracle free + LLM code only answer as feature": {
+      "programs": 1091,
+      "top1": 86.4,
+      "top3": 95.2,
+      "top5": 98.4,
+      "mean_rank": 1.35,
+      "exam": 20.3
+    }
+  },
+  "single line bugs": {
+    "Random order": {
+      "programs": 254,
+      "top1": 14.6,
+      "top3": 44.1,
+      "top5": 71.7,
+      "mean_rank": 4.57,
+      "exam": 59.3
+    },
+    "Ochiai (tests)": {
+      "programs": 254,
+      "top1": 37.8,
+      "top3": 75.6,
+      "top5": 87.8,
+      "mean_rank": 2.57,
+      "exam": 36.7
+    },
+    "CodeVerify oracle free": {
+      "programs": 254,
+      "top1": 48.8,
+      "top3": 73.6,
+      "top5": 91.7,
+      "mean_rank": 2.65,
+      "exam": 35.3
+    },
+    "CodeVerify with tests": {
+      "programs": 254,
+      "top1": 48.0,
+      "top3": 74.0,
+      "top5": 93.7,
+      "mean_rank": 2.5,
+      "exam": 34.6
+    },
+    "LLM with failing tests (claude-haiku-5-5)": {
+      "programs": 254,
+      "top1": 69.7,
+      "top3": 84.3,
+      "top5": 92.9,
+      "mean_rank": 2.13,
+      "exam": 27.2
+    },
+    "LLM code only (claude-haiku-5-5)": {
+      "programs": 254,
+      "top1": 67.7,
+      "top3": 88.2,
+      "top5": 93.7,
+      "mean_rank": 1.91,
+      "exam": 26.3
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5)": {
+      "programs": 254,
+      "top1": 71.7,
+      "top3": 82.3,
+      "top5": 93.3,
+      "mean_rank": 2.15,
+      "exam": 28.1
+    },
+    "LLM code only, renamed code (claude-haiku-5-5)": {
+      "programs": 254,
+      "top1": 68.5,
+      "top3": 83.9,
+      "top5": 92.9,
+      "mean_rank": 2.24,
+      "exam": 27.5
+    },
+    "CodeVerify oracle free + LLM code only answer as feature": {
+      "programs": 254,
+      "top1": 66.9,
+      "top3": 84.3,
+      "top5": 94.5,
+      "mean_rank": 2.07,
+      "exam": 27.9
+    }
+  },
+  "bugs from strong models": {
+    "Random order": {
+      "programs": 25,
+      "top1": 44.0,
+      "top3": 88.0,
+      "top5": 92.0,
+      "mean_rank": 2.4,
+      "exam": 30.5
+    },
+    "Ochiai (tests)": {
+      "programs": 25,
+      "top1": 68.0,
+      "top3": 92.0,
+      "top5": 96.0,
+      "mean_rank": 1.72,
+      "exam": 23.7
+    },
+    "CodeVerify oracle free": {
+      "programs": 25,
+      "top1": 76.0,
+      "top3": 80.0,
+      "top5": 96.0,
+      "mean_rank": 1.8,
+      "exam": 26.7
+    },
+    "CodeVerify with tests": {
+      "programs": 25,
+      "top1": 80.0,
+      "top3": 88.0,
+      "top5": 92.0,
+      "mean_rank": 1.68,
+      "exam": 24.6
+    },
+    "LLM with failing tests (claude-haiku-5-5)": {
+      "programs": 25,
+      "top1": 80.0,
+      "top3": 96.0,
+      "top5": 96.0,
+      "mean_rank": 1.6,
+      "exam": 22.0
+    },
+    "LLM code only (claude-haiku-5-5)": {
+      "programs": 25,
+      "top1": 76.0,
+      "top3": 96.0,
+      "top5": 96.0,
+      "mean_rank": 1.56,
+      "exam": 21.4
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5)": {
+      "programs": 25,
+      "top1": 80.0,
+      "top3": 92.0,
+      "top5": 96.0,
+      "mean_rank": 1.6,
+      "exam": 22.5
+    },
+    "LLM code only, renamed code (claude-haiku-5-5)": {
+      "programs": 25,
+      "top1": 76.0,
+      "top3": 96.0,
+      "top5": 96.0,
+      "mean_rank": 1.64,
+      "exam": 22.6
+    },
+    "CodeVerify oracle free + LLM code only answer as feature": {
+      "programs": 25,
+      "top1": 76.0,
+      "top3": 88.0,
+      "top5": 96.0,
+      "mean_rank": 1.64,
+      "exam": 23.3
+    }
+  },
+  "paired": {
+    "LLM with failing tests (claude-haiku-5-5) vs CodeVerify oracle free": {
+      "first better": 177,
+      "same": 835,
+      "second better": 79,
+      "wilcoxon_p": 5.740594649591237e-08
+    },
+    "LLM with failing tests (claude-haiku-5-5) vs LLM code only (claude-haiku-5-5)": {
+      "first better": 55,
+      "same": 986,
+      "second better": 50,
+      "wilcoxon_p": 0.823280312487559
+    },
+    "LLM code only (claude-haiku-5-5) vs CodeVerify oracle free": {
+      "first better": 180,
+      "same": 829,
+      "second better": 82,
+      "wilcoxon_p": 4.402959368489199e-08
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5) vs CodeVerify oracle free": {
+      "first better": 174,
+      "same": 851,
+      "second better": 66,
+      "wilcoxon_p": 4.407955465118744e-09
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5) vs LLM code only (claude-haiku-5-5)": {
+      "first better": 67,
+      "same": 958,
+      "second better": 66,
+      "wilcoxon_p": 0.5649036439230581
+    },
+    "LLM code only, renamed code (claude-haiku-5-5) vs CodeVerify oracle free": {
+      "first better": 184,
+      "same": 825,
+      "second better": 82,
+      "wilcoxon_p": 1.6430547481586088e-07
+    },
+    "LLM code only, renamed code (claude-haiku-5-5) vs LLM code only (claude-haiku-5-5)": {
+      "first better": 55,
+      "same": 983,
+      "second better": 53,
+      "wilcoxon_p": 0.6093955199132133
+    }
+  },
+  "mcnemar_top1": {
+    "LLM with failing tests (claude-haiku-5-5) vs LLM code only (claude-haiku-5-5), all": {
+      "only first top 1": 36,
+      "only second top 1": 24,
+      "p": 0.1550019040032606
+    },
+    "LLM with failing tests (claude-haiku-5-5) vs LLM code only (claude-haiku-5-5), single line bugs": {
+      "only first top 1": 15,
+      "only second top 1": 10,
+      "p": 0.42435622215270996
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5) vs LLM code only (claude-haiku-5-5), all": {
+      "only first top 1": 46,
+      "only second top 1": 28,
+      "p": 0.04739297550405176
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5) vs LLM code only (claude-haiku-5-5), single line bugs": {
+      "only first top 1": 19,
+      "only second top 1": 9,
+      "p": 0.08715855330228806
+    },
+    "LLM code only, renamed code (claude-haiku-5-5) vs LLM code only (claude-haiku-5-5), all": {
+      "only first top 1": 34,
+      "only second top 1": 31,
+      "p": 0.8043170001933984
+    },
+    "LLM code only, renamed code (claude-haiku-5-5) vs LLM code only (claude-haiku-5-5), single line bugs": {
+      "only first top 1": 13,
+      "only second top 1": 11,
+      "p": 0.8388197422027588
+    },
+    "LLM with failing tests (claude-haiku-5-5) vs CodeVerify oracle free, all": {
+      "only first top 1": 145,
+      "only second top 1": 52,
+      "p": 2.3663903621291367e-11
+    },
+    "LLM with failing tests (claude-haiku-5-5) vs CodeVerify oracle free, single line bugs": {
+      "only first top 1": 64,
+      "only second top 1": 11,
+      "p": 3.108521862394645e-10
+    },
+    "LLM code only (claude-haiku-5-5) vs CodeVerify oracle free, all": {
+      "only first top 1": 141,
+      "only second top 1": 60,
+      "p": 1.0689298649440492e-08
+    },
+    "LLM code only (claude-haiku-5-5) vs CodeVerify oracle free, single line bugs": {
+      "only first top 1": 62,
+      "only second top 1": 14,
+      "p": 2.3236524454068507e-08
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5) vs CodeVerify oracle free, all": {
+      "only first top 1": 140,
+      "only second top 1": 41,
+      "p": 7.391673737899028e-14
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5) vs CodeVerify oracle free, single line bugs": {
+      "only first top 1": 63,
+      "only second top 1": 5,
+      "p": 7.651062942926057e-14
+    },
+    "LLM code only, renamed code (claude-haiku-5-5) vs CodeVerify oracle free, all": {
+      "only first top 1": 141,
+      "only second top 1": 57,
+      "p": 2.1204114793193248e-09
+    },
+    "LLM code only, renamed code (claude-haiku-5-5) vs CodeVerify oracle free, single line bugs": {
+      "only first top 1": 63,
+      "only second top 1": 13,
+      "p": 5.044923721823652e-09
+    }
+  },
+  "cascade": {
+    "LLM code only (claude-haiku-5-5)": {
+      "curve": [
+        {
+          "share_sent_to_llm": 0,
+          "top1": 79.1,
+          "top3": 92.6
+        },
+        {
+          "share_sent_to_llm": 10,
+          "top1": 81.5,
+          "top3": 93.6
+        },
+        {
+          "share_sent_to_llm": 20,
+          "top1": 82.1,
+          "top3": 94.0
+        },
+        {
+          "share_sent_to_llm": 30,
+          "top1": 83.7,
+          "top3": 94.2
+        },
+        {
+          "share_sent_to_llm": 40,
+          "top1": 85.7,
+          "top3": 95.0
+        },
+        {
+          "share_sent_to_llm": 50,
+          "top1": 86.0,
+          "top3": 95.2
+        },
+        {
+          "share_sent_to_llm": 60,
+          "top1": 86.9,
+          "top3": 95.7
+        },
+        {
+          "share_sent_to_llm": 70,
+          "top1": 86.2,
+          "top3": 95.5
+        },
+        {
+          "share_sent_to_llm": 80,
+          "top1": 86.8,
+          "top3": 95.6
+        },
+        {
+          "share_sent_to_llm": 90,
+          "top1": 86.6,
+          "top3": 95.9
+        },
+        {
+          "share_sent_to_llm": 100,
+          "top1": 86.5,
+          "top3": 96.1
+        }
+      ],
+      "either_top1": 92.0
+    },
+    "LLM + CodeVerify evidence (claude-haiku-5-5)": {
+      "curve": [
+        {
+          "share_sent_to_llm": 0,
+          "top1": 79.1,
+          "top3": 92.6
+        },
+        {
+          "share_sent_to_llm": 10,
+          "top1": 81.0,
+          "top3": 93.4
+        },
+        {
+          "share_sent_to_llm": 20,
+          "top1": 81.7,
+          "top3": 93.7
+        },
+        {
+          "share_sent_to_llm": 30,
+          "top1": 83.2,
+          "top3": 93.9
+        },
+        {
+          "share_sent_to_llm": 40,
+          "top1": 85.4,
+          "top3": 93.9
+        },
+        {
+          "share_sent_to_llm": 50,
+          "top1": 86.4,
+          "top3": 94.1
+        },
+        {
+          "share_sent_to_llm": 60,
+          "top1": 87.6,
+          "top3": 94.5
+        },
+        {
+          "share_sent_to_llm": 70,
+          "top1": 87.5,
+          "top3": 94.4
+        },
+        {
+          "share_sent_to_llm": 80,
+          "top1": 88.3,
+          "top3": 94.4
+        },
+        {
+          "share_sent_to_llm": 90,
+          "top1": 88.3,
+          "top3": 94.7
+        },
+        {
+          "share_sent_to_llm": 100,
+          "top1": 88.2,
+          "top3": 94.8
+        }
+      ],
+      "either_top1": 91.9
+    }
+  }
+}

@@ -85,3 +85,10 @@ def run_tests(problem, code, max_plus=200, per_test_timeout=2, stop_on_fail=Fals
     return {"status": "pass" if passed else "fail", "passed": passed,
             "n_tests": len(results), "n_failed": sum(not r["passed"] for r in results),
             "tests": results}
+
+
+def trace_values(problem, code, args, per_test_timeout=2, max_events=40):
+    """Variable values after each executed line, for one input (one call)."""
+    job = {"code": code, "entry_point": problem["entry_point"], "inputs": [args],
+           "per_test_timeout": per_test_timeout, "mode": "values", "max_events": max_events}
+    return _run_worker(job, wall_timeout=30) or {"events": [], "error": "crashed"}

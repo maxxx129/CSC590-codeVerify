@@ -2,58 +2,58 @@ Pool setting: all. Programs with 5+ executable lines.
 
 | System | Programs | Top 1 | Top 3 | Top 5 | Mean rank | EXAM |
 |---|--:|--:|--:|--:|--:|--:|
-| Random order | 1113 | 50.8% | 81.7% | 92.3% | 2.34 | 33.1% |
-| Ochiai (tests) | 1113 | 64.4% | 91.1% | 96.9% | 1.68 | 25.2% |
-| DStar (tests) | 1113 | 68.8% | 91.6% | 97.0% | 1.61 | 24.3% |
-| Ochiai (pseudo oracle) | 1113 | 60.4% | 87.9% | 96.0% | 1.89 | 27.7% |
-| Consensus only | 1113 | 81.1% | 88.7% | 95.2% | 1.72 | 23.6% |
-| CodeVerify (tests) | 1113 | 82.2% | 93.1% | 98.1% | 1.44 | 21.3% |
-| CodeVerify (oracle free) | 1113 | 84.0% | 93.4% | 97.6% | 1.41 | 21.4% |
-| oracle free, no pseudo | 1113 | 81.6% | 93.6% | 97.8% | 1.45 | 21.7% |
-| oracle free, no consensus | 1113 | 78.9% | 92.3% | 97.2% | 1.55 | 22.7% |
-| oracle free, no static | 1113 | 83.8% | 93.7% | 97.8% | 1.39 | 21.2% |
-| oracle free, no syntax | 1113 | 79.5% | 90.9% | 96.4% | 1.6 | 22.9% |
-| oracle free, static + syntax only | 1113 | 73.9% | 90.5% | 96.3% | 1.67 | 24.5% |
-| tests, no sbfl | 1113 | 81.6% | 93.6% | 97.8% | 1.45 | 21.7% |
-| tests, no consensus | 1113 | 76.2% | 92.5% | 97.5% | 1.58 | 23.0% |
-| tests, no static | 1113 | 81.7% | 94.1% | 97.6% | 1.42 | 21.3% |
-| tests, no syntax | 1113 | 77.7% | 91.9% | 97.8% | 1.64 | 23.1% |
-| tests, SBFL features only | 1113 | 62.2% | 90.8% | 97.4% | 1.79 | 26.3% |
+| Random order | 1149 | 52.7% | 82.3% | 93.6% | 2.27 | 32.5% |
+| Ochiai (tests) | 1149 | 63.2% | 91.2% | 97.2% | 1.7 | 25.6% |
+| DStar (tests) | 1149 | 67.4% | 92.3% | 97.4% | 1.62 | 24.5% |
+| Ochiai (pseudo oracle) | 1149 | 60.8% | 89.1% | 96.3% | 1.83 | 26.9% |
+| Consensus only | 1149 | 81.2% | 89.4% | 95.4% | 1.66 | 23.5% |
+| CodeVerify (tests) | 1149 | 82.2% | 91.9% | 97.2% | 1.48 | 21.9% |
+| CodeVerify (oracle free) | 1149 | 82.3% | 92.6% | 97.3% | 1.49 | 22.2% |
+| oracle free, no pseudo | 1149 | 77.6% | 91.3% | 96.4% | 1.61 | 23.3% |
+| oracle free, no consensus | 1149 | 77.3% | 92.3% | 97.5% | 1.54 | 22.9% |
+| oracle free, no static | 1149 | 81.1% | 92.3% | 96.9% | 1.49 | 22.5% |
+| oracle free, no syntax | 1149 | 78.9% | 91.2% | 96.7% | 1.6 | 23.2% |
+| oracle free, static + syntax only | 1149 | 73.0% | 90.6% | 96.7% | 1.62 | 24.1% |
+| tests, no sbfl | 1149 | 77.6% | 91.3% | 96.4% | 1.61 | 23.3% |
+| tests, no consensus | 1149 | 78.5% | 93.1% | 98.3% | 1.5 | 22.0% |
+| tests, no static | 1149 | 81.1% | 92.4% | 96.8% | 1.51 | 22.3% |
+| tests, no syntax | 1149 | 79.8% | 90.3% | 97.0% | 1.64 | 23.0% |
+| tests, SBFL features only | 1149 | 64.1% | 90.9% | 97.4% | 1.77 | 25.6% |
 
 Single line bugs only:
 
 | System | Programs | Top 1 | Top 3 | Top 5 | Mean rank | EXAM |
 |---|--:|--:|--:|--:|--:|--:|
-| Random order | 248 | 13.7% | 44.4% | 71.8% | 4.48 | 57.5% |
-| Ochiai (tests) | 248 | 41.1% | 75.8% | 87.1% | 2.53 | 35.3% |
-| CodeVerify (tests) | 248 | 56.5% | 75.4% | 91.9% | 2.35 | 30.4% |
-| Ochiai (pseudo oracle) | 248 | 27.4% | 61.3% | 83.1% | 3.35 | 44.4% |
-| CodeVerify (oracle free) | 248 | 58.9% | 77.0% | 91.1% | 2.29 | 31.8% |
+| Random order | 267 | 21.0% | 47.9% | 76.0% | 4.21 | 54.3% |
+| Ochiai (tests) | 267 | 36.3% | 76.4% | 89.5% | 2.54 | 35.9% |
+| CodeVerify (tests) | 267 | 55.1% | 74.2% | 91.4% | 2.44 | 33.1% |
+| Ochiai (pseudo oracle) | 267 | 28.5% | 70.0% | 85.8% | 3.0 | 40.5% |
+| CodeVerify (oracle free) | 267 | 56.6% | 77.5% | 92.5% | 2.35 | 32.9% |
 
-Pseudo oracle flags the program as wrong on at least one input: 90.6% of programs.
+Pseudo oracle flags the program as wrong on at least one input: 92.1% of programs.
 
 Top features, oracle free ranker (share of total gain):
 
-* cons_line_frac: 37.5%
-* syn_len: 8.6%
-* line_pos: 6.6%
-* prog_n_exec: 5.6%
-* pseudo_dstar: 4.6%
-* pseudo_tarantula: 4.6%
-* pseudo_rank: 4.0%
-* syn_call: 4.0%
-* pseudo_ochiai: 4.0%
-* prog_pseudo_fail_frac: 4.0%
+* cons_line_frac: 37.9%
+* syn_len: 8.8%
+* line_pos: 6.4%
+* pseudo_rank: 5.6%
+* prog_pseudo_fail_frac: 5.3%
+* pseudo_ochiai: 4.8%
+* prog_n_exec: 4.0%
+* pseudo_dstar: 3.9%
+* pseudo_ep_ratio: 3.3%
+* syn_binop: 3.0%
 
 Top features, ranker with tests:
 
-* cons_line_frac: 38.7%
-* syn_len: 10.3%
+* cons_line_frac: 37.7%
+* syn_len: 9.7%
+* line_pos: 7.5%
+* sbfl_rank: 6.8%
 * sbfl_ochiai: 6.2%
-* sbfl_rank: 6.0%
-* line_pos: 5.7%
-* sbfl_dstar: 5.2%
-* prog_n_exec: 4.6%
-* syn_call: 3.8%
-* sbfl_tarantula: 3.8%
-* sbfl_ef_ratio: 2.9%
+* sbfl_dstar: 5.0%
+* sbfl_tarantula: 4.7%
+* prog_n_exec: 3.7%
+* syn_call: 3.0%
+* sbfl_ep_ratio: 2.8%

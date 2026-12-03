@@ -28,6 +28,7 @@ Usage: python scripts/experiment.py [--pool all] [--min-lines 5] [--rebuild-feat
 """
 import argparse
 import gzip
+import hashlib
 import json
 import pickle
 import sys
@@ -91,16 +92,22 @@ def build_features(mode):
         bug_traces = pickle.load(f)
     pool = load_pool()
 
+    # static analysis is slow, so cache it, keyed by the exact list of programs
+    codes = [b["code"] for b in bugs]
+    key = hashlib.sha256("\0".join(codes).encode()).hexdigest()
     static_cache = D / "features" / "static.pkl.gz"
+    static = None
     if static_cache.exists():
         with gzip.open(static_cache) as f:
-            static = pickle.load(f)
-    else:
+            cached = pickle.load(f)
+        if isinstance(cached, dict) and cached.get("key") == key:
+            static = cached["static"]
+    if static is None:
         print(f"{len(bugs)} localized bugs; running static analysis...", flush=True)
-        static = analyze([b["code"] for b in bugs])
+        static = analyze(codes)
         static_cache.parent.mkdir(parents=True, exist_ok=True)
         with gzip.open(static_cache, "wb") as f:
-            pickle.dump(static, f)
+            pickle.dump({"key": key, "static": static}, f)
 
     rows = []
     for b, st in zip(bugs, static):
@@ -236,6 +243,15 @@ def main():
               f"Top5 {v['top5']:>5}%  EXAM {v['exam']:>5}%")
     per_model = {n: {m: summarize(g) for m, g in results[n]["_ranks"].groupby("model")}
                  for n in main_systems}
+
+    # per program ranks of the main systems, for head to head comparisons
+    ranks = None
+    for name in main_systems:
+        r = results[name]["_ranks"][["pid", "rank", "n"]].rename(columns={"rank": name})
+        ranks = r if ranks is None else ranks.merge(r[["pid", name]], on="pid")
+    ranks["n_bug_lines"] = ranks["pid"].map(n_bug)
+    (D / "results").mkdir(parents=True, exist_ok=True)
+    ranks.to_csv(D / "results" / f"ranks_{a.pool}.csv", index=False)
 
     prog = df.groupby("pid").first()
     detect = round(float(100 * (prog["prog_pseudo_fail_frac"] > 0).mean()), 1)

@@ -54,3 +54,33 @@ Next steps:
 * Add bugs from current models (needs API keys)
 * Run the direct LLM localization baseline
 * Add the generation uncertainty signal and LLM explanations
+
+## Weeks of November 9 and 16, 2026
+
+Work completed:
+
+* Added Claude Haiku 5.5 as a current model (820 solutions, 379 unique programs) and relabeled
+  the full dataset: 3,294 localized bugs
+* Fixed a harness issue where long API responses were cut off by the output token limit
+* Ran Claude Haiku 5.5 as a direct bug localizer under four conditions on the same 1,091
+  programs: code only, failing tests, CodeVerify evidence, and renamed identifiers
+* Added line by line value tracing and the CodeVerify evidence prompt, following the execution
+  trace approach of Sakura et al. (IEEE Access 2026), suggested by Dr. Tang
+* Added the cost cascade analysis and Top 1 significance tests
+* Reviewed the two papers suggested by Dr. Tang and added them to the related work
+* Wrote the final report (docs/reports)
+
+Results:
+
+* Without tests, CodeVerify ranks the bug first on 56.9% of single line bugs, against 36.3% for
+  Ochiai with full tests
+* Haiku asked directly is more accurate (86.5% against 79.1% Top 1 on the same programs);
+  renaming identifiers does not change this, so it is not memorization
+* Haiku with CodeVerify's evidence is the most accurate system (88.2%, p = 0.047 against Haiku
+  alone)
+* A cascade that calls Haiku only when CodeVerify is unsure matches or beats Haiku alone with
+  fewer calls
+
+Next steps:
+
+* Committee review of the report, presentation, and demo

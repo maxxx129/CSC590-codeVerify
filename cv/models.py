@@ -21,11 +21,15 @@ def extract_code(text):
     blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, re.S)
     if blocks:
         return max(blocks, key=len).strip() + "\n"
+    # opening fence without a closing one (the response ended early)
+    m = re.search(r"```(?:python|py)?\s*\n(.*)", text, re.S)
+    if m:
+        return m.group(1).rstrip("`").strip() + "\n"
     return text.strip() + "\n"
 
 
 class Model:
-    def __init__(self, spec, base_url=None, temperature=0.8, max_tokens=1024):
+    def __init__(self, spec, base_url=None, temperature=0.8, max_tokens=4096):
         self.provider, self.name = spec.split(":", 1)
         self.spec, self.temperature, self.max_tokens = spec, temperature, max_tokens
         if self.provider == "anthropic":
@@ -45,10 +49,16 @@ class Model:
         user = f"Complete this function:\n\n```python\n{prompt}```"
         extra = {}
         if self.provider == "anthropic":
+            # The current Claude API no longer accepts sampling settings such as
+            # temperature; repeated calls still give varied samples.
             r = self.client.messages.create(
                 model=self.name, system=SYSTEM, max_tokens=self.max_tokens,
-                temperature=self.temperature, messages=[{"role": "user", "content": user}])
+                messages=[{"role": "user", "content": user}])
             raw = "".join(b.text for b in r.content if b.type == "text")
+            extra["stop_reason"] = r.stop_reason
+            usage = getattr(r, "usage", None)
+            if usage is not None:
+                extra["output_tokens"] = getattr(usage, "output_tokens", None)
         else:
             kwargs = dict(model=self.name, temperature=self.temperature,
                           max_tokens=self.max_tokens,

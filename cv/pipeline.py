@@ -9,6 +9,7 @@ mode "oracle_free"  uses only other generated solutions for the same problem
                     as a pseudo oracle (the realistic setting)
 """
 import gzip
+import time
 import json
 import pickle
 from collections import defaultdict
@@ -58,6 +59,7 @@ def ranker(mode):
 
 
 def analyze(task_id, code, mode="oracle_free"):
+    t0 = time.time()
     p = problems()[task_id]
     norm = normalize(code)
     if norm is None:
@@ -84,6 +86,7 @@ def analyze(task_id, code, mode="oracle_free"):
         failing = [i for i, t in enumerate(tests) if i < len(maj) and t[1] != maj[i]]
         failures = [{"input": repr(inputs[i])[:200], "expected": f"{maj[i]} (majority of "
                      f"{len(pool_outs)} other solutions, {round(100 * share[i])}% agree)",
+                     "majority": maj[i], "share": round(100 * share[i]),
                      "got": tests[i][1]} for i in failing[:5]]
         wrong = bool(failing)
 
@@ -93,6 +96,7 @@ def analyze(task_id, code, mode="oracle_free"):
         summary["verdict"] = ("passes all tests" if mode == "oracle" else
                               "agrees with the majority of other solutions on every input")
         summary["lines"] = []
+        summary["seconds"] = round(time.time() - t0, 1)
         return summary
 
     static = static_analyze([norm])[0]
@@ -114,4 +118,31 @@ def analyze(task_id, code, mode="oracle_free"):
             "static analysis warnings": int(r["stat_pylint"] + r["stat_mypy"] + r["stat_bandit"]),
         }} for r, s in ranked]
     summary["static_codes"] = {ln: d["codes"] for ln, d in static.items()}
+
+    # plain spectrum counts and classic Ochiai for every line, so the demo can
+    # show exactly what was counted and how the classic method would rank
+    from .fl import ochiai
+    fail_set = set(failing)
+    live = [(i, t) for i, t in enumerate(tests) if not t[3]]
+    F = sum(1 for i, _ in live if i in fail_set)
+    P = len(live) - F
+    spec = {}
+    for r in rows:
+        ln = r["line"]
+        ef = sum(1 for i, t in live if i in fail_set and ln in t[2])
+        ep = sum(1 for i, t in live if i not in fail_set and ln in t[2])
+        spec[ln] = (ef, ep, ochiai(ef, ep, F - ef, P - ep))
+    och = {ln: v[2] for ln, v in spec.items()}
+    for l in summary["lines"]:
+        ef, ep, o = spec[l["line"]]
+        better = sum(1 for v in och.values() if v > o + 1e-12)
+        tied = sorted(ln for ln, v in och.items() if abs(v - o) <= 1e-12 and ln != l["line"])
+        r = next(r for r in rows if r["line"] == l["line"])
+        l.update({"ef": ef, "ep": ep, "ochiai": o, "ochiai_rank": better + 1, "ochiai_tied": tied,
+                  "consensus": r["cons_line_frac"],
+                  "static_n": int(r["stat_pylint"] + r["stat_mypy"] + r["stat_bandit"])})
+    summary.update({"F": F, "P": P, "n_lines": len(rows), "seconds": round(time.time() - t0, 1),
+                    "agreement": None})
+    if mode != "oracle" and pool_outs:
+        summary["agreement"] = [round(100 * share[i]) for i in failing[:5]]
     return summary

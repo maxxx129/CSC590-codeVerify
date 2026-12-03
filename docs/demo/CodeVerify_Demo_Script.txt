@@ -1,0 +1,123 @@
+CODEVERIFY DEMO SCRIPT (about 5 minutes)
+
+SETUP (do this once, before Tuesday)
+In PowerShell as administrator:
+    wsl --install
+Restart the computer, open "Ubuntu" from the Start menu, and create a username and password.
+
+Then in the Ubuntu window:
+    sudo apt update
+    sudo apt install -y python3-venv python3-pip unzip
+    cp /mnt/c/Users/<your Windows user>/Downloads/CSC590-codeVerify-final.zip ~
+    cd ~ && unzip CSC590-codeVerify-final.zip
+    cd CSC590-codeVerify     (or whatever the folder is called after unzipping)
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+Start the demo:
+    python app/server.py
+Open http://localhost:5000 in your normal Windows browser.
+
+Each time after this, only these are needed:
+    cd ~/CSC590-codeVerify && source .venv/bin/activate && python app/server.py
+
+The first analysis of a problem can take up to 20 seconds. Run all three examples
+once before the meeting so they are fast during the demo.
+
+
+EXAMPLE 1 (main example: CodeVerify finds the bug, Ochiai ranks it second)
+Problem: HumanEval/0. Solution written by StarCoder. Mode: Oracle free.
+
+from typing import List
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """ Check if in given list of numbers, are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """
+    for i in range(len(numbers)):
+        for j in range(i + 1, len(numbers)):
+            if abs(numbers[i] - numbers[j]) <= threshold:
+                return True
+    return False
+
+What you will see:
+  Inputs where it disagrees with the majority of 31 other solutions, for example
+  [1.0, 2.0, ..., 7.0] with threshold 1.0: majority says False (87% agree), this code says True.
+  Top line: line 13, "if abs(...) <= threshold". 0% of the other solutions have this exact line.
+What to say:
+  "No expected outputs were given. The other solutions disagree with it on these inputs.
+  Lines 12 and 13 run on exactly the same inputs, so Ochiai cannot separate them.
+  But no other solution wrote line 13 this way. The bug is <= where it should be <.
+  This is the same example as on the labeling slide."
+
+
+EXAMPLE 2 (a second hit, a logic bug)
+Problem: HumanEval/80. Solution written by StarCoder. Mode: Oracle free.
+
+def is_happy(s):
+    """You are given a string s.
+    Your task is to check if the string is happy or not.
+    A string is happy if its length is at least 3 and every 3 consecutive letters are distinct
+    For example:
+    is_happy(a) => False
+    is_happy(aa) => False
+    is_happy(abcd) => True
+    is_happy(aabb) => False
+    is_happy(adb) => True
+    is_happy(xyy) => False
+    """
+    if len(s) < 3:
+        return False
+    for i in range(len(s) - 2):
+        if s[i] == s[i + 1] == s[i + 2]:
+            return False
+    return True
+
+What you will see:
+  Top line: line 16. Only 2% of other solutions wrote it this way.
+What to say:
+  "The code only checks that all three letters are equal. It should check that any two
+  are equal, which is why 'xyy' comes out wrong."
+
+
+EXAMPLE 3 (a harder case: missing code)
+Problem: HumanEval/44. Solution written by ChatGPT. Mode: Oracle free.
+
+def change_base(x: int, base: int):
+    """Change numerical base of input number x to base.
+    return string representation after the conversion.
+    base numbers are less than 10.
+    >>> change_base(8, 3)
+    '22'
+    >>> change_base(8, 2)
+    '1000'
+    >>> change_base(7, 2)
+    '111'
+    """
+    result = ''
+    while x > 0:
+        remainder = x % base
+        result = str(remainder) + result
+        x = x // base
+    return result
+
+What you will see:
+  Only 4 inputs disagree, all with x = 0: the majority says '0', this code returns ''.
+  Top line: line 12, "result = ''".
+What to say:
+  "Nothing on any line is wrong. A check for x == 0 is missing before line 12. CodeVerify
+  points to the right place, but missing code has no line to label, so this kind of bug
+  is the hardest for line ranking. This is one of the limitations in the report."
+
+
+IF SOMETHING GOES WRONG
+  Take screenshots of all three results the day before and keep them open in a folder.
+  If the server will not start or the browser cannot connect, switch to the screenshots
+  and keep talking.
+  On Zoom: share your whole screen, not one window, so you can switch between the
+  slides and the browser easily.

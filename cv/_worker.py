@@ -80,6 +80,63 @@ def main():
     except BaseException as e:  # noqa: BLE001
         fn, load_error = None, f"{type(e).__name__}: {e}"
 
+    if mode == "values":
+        # line by line variable values for one input: after each line runs,
+        # record the local variables whose value changed
+        events, last = [], {}
+        state = {"line": None}
+        limit = job.get("max_events", 40)
+
+        def snap(frame):
+            out = {}
+            for k, v in frame.f_locals.items():
+                if k.startswith("__"):
+                    continue
+                try:
+                    r = repr(v)
+                except BaseException:  # noqa: BLE001
+                    r = "<unrepresentable>"
+                out[k] = r if len(r) <= 60 else r[:57] + "..."
+            return out
+
+        def vtracer(frame, event, arg):
+            if frame.f_code.co_filename != FILENAME:
+                return None
+            if event in ("line", "return") and state["line"] is not None and len(events) < limit:
+                cur = snap(frame)
+                changed = {k: v for k, v in cur.items() if last.get(k) != v}
+                if event == "return":
+                    try:
+                        changed["<returns>"] = repr(arg)[:60]
+                    except BaseException:  # noqa: BLE001
+                        pass
+                if changed:
+                    events.append({"line": state["line"], "changed": changed})
+                last.clear()
+                last.update(cur)
+            if event == "line":
+                state["line"] = frame.f_lineno
+            return vtracer
+
+        err = None
+        if fn is None:
+            err = "load: " + str(load_error)
+        else:
+            signal.setitimer(signal.ITIMER_REAL, timeout)
+            sys.settrace(vtracer)
+            try:
+                fn(*copy.deepcopy(job["inputs"][0]))
+            except Timeout:
+                err = "timeout"
+            except BaseException as e:  # noqa: BLE001
+                err = f"{type(e).__name__}: {str(e)[:120]}"
+            finally:
+                sys.settrace(None)
+                signal.setitimer(signal.ITIMER_REAL, 0)
+        sys.stdout = real_stdout
+        json.dump({"events": events, "error": err}, open(out_path, "w"))
+        return
+
     results = []
     n_timeouts = 0
     for i, args in enumerate(job["inputs"]):

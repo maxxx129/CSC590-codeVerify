@@ -12,36 +12,65 @@ a pseudo oracle.
 
 ## Status
 
-Done:
+Complete. The system, dataset, experiments, and written report are done.
 
-* Benchmark harness on HumanEval+ with sandboxed execution and per test line tracing
+* Benchmark harness on HumanEval+ with sandboxed execution, per test line tracing, and line by line value tracing
 * Spectrum based fault localization (Ochiai, Tarantula, DStar)
-* Dataset of real LLM bugs: 5,752 unique programs from 7 models, 4,639 failing
-* Automatic bug line labeling by searching for the smallest test verified fix
-* Signals: static analysis (Pylint, mypy, Bandit), oracle free pseudo oracle,
-  cross sample line consensus, statement level syntax features
-* Learned line ranker (LightGBM, ranking objective), evaluated with problem grouped
-  cross validation, baselines, ablations, and leakage checks
+* Dataset of real LLM bugs: 6,131 unique programs from 8 models (7 from the EvalPlus release plus
+  Claude Haiku 5.5), 3,294 bugs labeled automatically by a test verified minimal fix search
+* Signals: oracle free pseudo oracle, cross sample line consensus, static analysis (Pylint, mypy, Bandit),
+  syntax features
+* Learned line ranker (LightGBM, ranking objective), problem grouped cross validation, ablations,
+  three leakage settings, paired significance tests
+* LLM localization under four conditions (code only, failing tests, CodeVerify evidence, renamed code)
+* Cost cascade that sends only uncertain programs to the LLM
 * Demo web interface (`app/server.py`)
-* Direct LLM localization baseline script (needs an API key to run)
+* Report: `docs/reports/CodeVerify_Report_Max_Christian.pdf`
 
-Next:
+## Main results
 
-1. Add bugs from current models (`generate.py`, needs API keys): only 27 benchmark
-   programs come from GPT-4 and ChatGPT, the strongest models in the dataset
-2. Run the direct LLM localization baseline (`llm_baseline.py`)
-3. Generation uncertainty signal from an open model's token probabilities
-4. LLM explanations of flagged lines in the demo
-5. Final report and presentation
+Headline numbers use the strict "leave fix out" pool, which removes every program containing the
+labeling fix from the signals.
+
+**CodeVerify against classic fault localization** (single line bugs in programs with 5+ lines, 267 programs)
+
+| System | Needs tests | Top 1 | Top 3 | Top 5 |
+|---|---|--:|--:|--:|
+| Random order | no | 21.0% | 47.9% | 76.0% |
+| Ochiai | yes | 36.3% | 76.4% | 89.5% |
+| CodeVerify | yes | 56.2% | 79.4% | 91.8% |
+| CodeVerify | no | **56.9%** | 74.2% | 89.1% |
+
+On all 1,149 benchmark programs, Top 1: Ochiai 63.2%, DStar 67.4%, CodeVerify without tests 80.1%.
+
+**CodeVerify and an LLM** (Claude Haiku 5.5, same 1,091 programs)
+
+| System | Top 1 (all) | Top 1 (single line) |
+|---|--:|--:|
+| Ochiai (tests) | 62.1% | 37.8% |
+| CodeVerify, no tests | 79.1% | 48.8% |
+| LLM, code only | 86.5% | 67.7% |
+| LLM, code only, identifiers renamed | 86.8% | 68.5% |
+| LLM, with failing tests | 87.6% | 69.7% |
+| **LLM + CodeVerify evidence (no expected outputs)** | **88.2%** | **71.7%** |
+
+* CodeVerify's evidence gives the most accurate system: 46 programs gained and 28 lost against the
+  LLM alone (McNemar test, p = 0.047). The gain is small.
+* Renaming every identifier does not change the LLM's accuracy (p = 0.80), so it is not relying on
+  memorized HumanEval solutions.
+* Cascade: sending only CodeVerify's least confident 60% of programs to the LLM gives 86.9%, above the
+  LLM on every program (86.5%); with the evidence prompt, 80% of the calls gives 88.3%.
+* At least one of CodeVerify and the LLM ranks the bug first on 92.0% of programs.
+
+Ablations: removing consensus, the pseudo oracle, or syntax features each costs 2 to 3 points Top 1;
+static analysis adds nothing on this benchmark. Full tables: `data/results/ranker_*.md` and
+`data/results/compare_llm_*.md`.
 
 ## Dataset
 
-Programs come from the public release of the EvalPlus paper (Liu et al., NeurIPS 2023),
-which published every program it evaluated. For each model and problem, exact duplicates
-are removed and the 8 most frequent unique programs are kept.
-
-| Model | Programs | Pass base tests | Pass base + extra tests | Failing |
+| Model | Unique programs | Pass base tests | Pass base + extra tests | Failing |
 |---|--:|--:|--:|--:|
+| Claude Haiku 5.5 | 379 | 96.6% | 92.1% | 30 |
 | GPT-4 (greedy) | 164 | 88.4% | 80.5% | 32 |
 | ChatGPT (greedy) | 164 | 73.2% | 65.2% | 57 |
 | StarCoder | 941 | 24.5% | 21.8% | 736 |
@@ -50,86 +79,8 @@ are removed and the 8 most frequent unique programs are kept.
 | SantaCoder | 1,065 | 9.1% | 7.4% | 986 |
 | Vicuna 13B | 1,056 | 7.4% | 6.5% | 987 |
 
-The base pass rates for GPT-4 and ChatGPT match the published EvalPlus numbers
-exactly, which confirms the harness. Rates for the sampled models are per unique
-program, so they are lower than per sample pass@1. The extra tests are a fixed
-sample of 200 of the HumanEval+ inputs per problem, so slightly fewer bugs are
-caught than with the full set.
-
-**Labeling.** For each failing program, the passing programs for the same problem
-(from any model, plus the reference solution) are diffed against it, and the smallest
-subset of diff hunks that makes it pass every test is found. The buggy lines touched by
-that fix are the labels. All code is normalized with `ast.unparse` first, so comments
-and formatting do not count as edits.
-
-| Category | Programs |
-|---|--:|
-| Localized (fix touches 1 to 5 lines) | 3,233 |
-| Rewrite (larger fix or none found) | 1,405 |
-| Unparsable after normalization | 1 |
-
-Among localized bugs, 1,761 are single line, and 91% of fixes replace existing lines
-rather than add missing code.
-
-## Results
-
-Evaluation: 5 fold cross validation grouped by problem, with deterministic training so reruns give identical numbers, so the ranker is never tested on
-a problem it trained on. Ties between equal scores are broken randomly with the same seed
-for every method. Only programs with at least 5 executable lines are used, because in
-shorter programs even a random order finds the bug almost immediately.
-
-**Main result: single line bugs in programs with 5+ executable lines (248 programs)**
-
-| System | Needs tests | Top 1 | Top 3 | Top 5 | EXAM |
-|---|---|--:|--:|--:|--:|
-| Random order | no | 13.7% | 44.4% | 71.8% | 57.5% |
-| Ochiai | yes | 41.1% | 75.8% | 87.1% | 35.3% |
-| Ochiai with pseudo oracle | no | 27.4% | 61.3% | 83.1% | 44.4% |
-| CodeVerify ranker | yes | 56.5% | 75.4% | 91.9% | 30.4% |
-| CodeVerify ranker | no | 58.9% | 77.0% | 91.1% | 31.8% |
-
-**All localized bugs in programs with 5+ executable lines (1,113 programs)**
-
-| System | Top 1 | Top 3 | Top 5 | EXAM |
-|---|--:|--:|--:|--:|
-| Random order | 50.8% | 81.7% | 92.3% | 33.1% |
-| Ochiai (tests) | 64.4% | 91.1% | 96.9% | 25.2% |
-| DStar (tests) | 68.8% | 91.6% | 97.0% | 24.3% |
-| Ochiai (pseudo oracle) | 60.4% | 87.9% | 96.0% | 27.7% |
-| CodeVerify (tests) | 82.2% | 93.1% | 98.1% | 21.3% |
-| CodeVerify (oracle free) | 84.0% | 93.4% | 97.6% | 21.4% |
-
-Random order scores high here because many labels cover several lines of a short
-program. The single line table above is the fairer comparison.
-
-**Leakage checks.** Labels come from passing programs in the same pool that the consensus
-signal uses, so the ranker could partly relearn the labeling. Two stricter settings
-were run:
-
-| Pool setting | Oracle free Top 1 (all) | Oracle free Top 1 (single line) |
-|---|--:|--:|
-| All other programs | 84.0% | 58.9% |
-| Leave fix out (drop programs containing the fix) | 80.3% | 53.6% |
-| Cross model (drop programs from the same model) | 80.6% | 52.4% |
-
-Results drop by a few points but the main finding holds: without any tests, the ranker
-beats test based Ochiai by about 11 points Top 1 on single line bugs. The strict
-settings should be treated as the headline numbers.
-
-**Ablations (oracle free ranker, all bugs, Top 1).** Removing cross sample consensus
-costs the most (84.0% to 78.9%), then syntax features (79.5%), then the pseudo oracle
-(81.6%). Static analysis adds almost nothing on this benchmark (83.8% without it);
-most warnings in generated code are not about the functional bug.
-
-**Other findings**
-
-* The pseudo oracle flags the program as wrong on at least one input in 89 to 93% of
-  failing programs, without any expected outputs.
-* Bugs written by LLMs localize very differently from injected bugs. On mutants,
-  Ochiai ranked the bug first 27.6% of the time (Experiment 0); on LLM bugs the picture
-  depends heavily on program length and bug size.
-
-Full tables: `data/results/ranker_*.md`.
+The GPT-4 and ChatGPT base pass rates match the published EvalPlus numbers exactly. Labels: 3,294
+localized bugs (1,787 single line), 1,374 rewrites, 1 unparsable.
 
 ## Running it
 
@@ -146,6 +97,8 @@ python scripts/label.py
 python scripts/experiment.py --pool all --rebuild-features
 python scripts/experiment.py --pool leave_fix_out --rebuild-features
 python scripts/experiment.py --pool cross_model --rebuild-features
+python scripts/build_evidence.py            # uses data/labeled/prompt_labels, the labels the prompts were built from
+python scripts/compare_llm.py --model anthropic:claude-haiku-5-5 --pool leave_fix_out
 python scripts/mutant_baseline.py            # Experiment 0
 
 # demo
@@ -155,12 +108,16 @@ python app/server.py                         # http://localhost:5000
 The evaluated programs, traces, labels, features, and trained models are included in
 `data/`, so the experiments and the demo run without rebuilding the dataset.
 
-With API keys:
+With API keys (`generate.py` and `llm_baseline.py run` only call the API, so they also work on
+Windows; everything that executes code needs Linux, WSL, or Docker):
 
 ```
 python scripts/generate.py --model anthropic:<model> --samples 5
+python scripts/dedupe_generations.py data/generations/anthropic__<model>.jsonl
 python scripts/evaluate.py && python scripts/label.py
-python scripts/llm_baseline.py --model anthropic:<model> --n 300
+python scripts/llm_baseline.py prepare
+python scripts/llm_baseline.py run --model anthropic:<model> --variant code_only   # also tests, evidence, renamed
+python scripts/llm_baseline.py score --model anthropic:<model> --variant code_only
 CODEVERIFY_EXPLAIN_MODEL=anthropic:<model> python app/server.py   # adds explanations
 ```
 
@@ -186,9 +143,11 @@ cv/label.py         minimal fix search for bug line labels
 cv/static.py        Pylint, mypy and Bandit per line
 cv/features.py      per line features, including pseudo oracle and consensus
 cv/pipeline.py      end to end analysis of one program (used by the demo)
-cv/llm_localize.py  direct LLM localization baseline and explanations
+cv/llm_localize.py  LLM localization prompts (tests, code only, evidence) and explanations
 cv/models.py        LLM clients
 app/server.py       demo web interface
+scripts/build_evidence.py   CodeVerify evidence and renamed code for the LLM experiments
+scripts/compare_llm.py      LLM comparison, significance tests, cost cascade
 scripts/            dataset building and experiments
 data/               dataset, labels, features, trained models, results
 docs/               proposal, reports, presentation, progress log
