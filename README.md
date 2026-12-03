@@ -10,6 +10,12 @@ likely each one is to contain the bug, with the evidence behind each ranking.
 It works with tests, and also without them, using other generated solutions as
 a pseudo oracle.
 
+## Demo video and materials
+
+- [Demo video, 5 minutes](docs/demo/CodeVerify_Demo_Video.mp4): the CodeVerify website running live on three real bugs written by AI models
+- [Demo walkthrough slides (PDF)](docs/demo/CodeVerify_Demo.pdf), also as [PowerPoint](docs/demo/CodeVerify_Demo.pptx)
+- [Final report (PDF)](docs/reports/CodeVerify_Report_Max_Christian.pdf)
+
 ## Status
 
 Complete. The system, dataset, experiments, and written report are done.
