@@ -12,7 +12,7 @@ a pseudo oracle.
 
 ## Demo video and materials
 
-- [Demo video, about 5 minutes, narrated](docs/demo/CodeVerify_Demo_Video.mp4): the CodeVerify website running live on three real bugs written by AI models
+- [Demo video, about 5 minutes](docs/demo/CodeVerify_Demo_Video.mp4): the CodeVerify website running live on three real bugs written by AI models
 - [Demo walkthrough slides (PDF)](docs/demo/CodeVerify_Demo.pdf), also as [PowerPoint](docs/demo/CodeVerify_Demo.pptx)
 - [Final report (PDF)](docs/reports/CodeVerify_Report_Max_Christian.pdf)
 
