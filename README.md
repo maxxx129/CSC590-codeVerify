@@ -12,6 +12,8 @@ a pseudo oracle.
 
 ## Demo video and materials
 
+**Watch the demos and open the report in your browser:** https://maxxx129.github.io/CSC590-codeVerify/
+
 - [Demo video, about 5 minutes](docs/demo/CodeVerify_Demo_Video.mp4): the CodeVerify website running live on three real bugs written by AI models
 - [Final demo, about 4 minutes](docs/demo/Final_Demo.mp4): from one program on the website to its row in the results, then the headline numbers, the LLM comparison and the ranker retrained from scratch
 - [Demo walkthrough slides (PDF)](docs/demo/CodeVerify_Demo.pdf), also as [PowerPoint](docs/demo/CodeVerify_Demo.pptx)
